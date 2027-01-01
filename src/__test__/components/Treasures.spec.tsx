@@ -37,9 +37,20 @@ describe('Treasures', () => {
       expect(currPosY).toHaveValue('')
     })
 
+    it('should label the current position', () => {
+      const { currPosX } = mainElems()
+      expect(screen.getByLabelText(/^Current Position \(x, y\)/)).toBe(currPosX)
+    })
+
     it('should have a disabled button for adding maps', () => {
       const { addMapBtn } = mainElems()
       expect(addMapBtn).toBeDisabled()
+    })
+
+    it('should explain why the button is disabled on hover', async () => {
+      const { addMapBtn } = mainElems()
+      fireEvent.pointerOver(addMapBtn)
+      expect(await screen.findByRole('tooltip')).toHaveTextContent(/current position/i)
     })
   })
 
@@ -109,6 +120,12 @@ describe('Treasures', () => {
       expect(cells[2]).toHaveTextContent('15')
       expect(cells[3]).toHaveTextContent('28')
       expect(cells[4]).toHaveTextContent('Some notes')
+    })
+
+    it('should link to the map site', () => {
+      const { mapTable } = mainElems()
+      expect(within(mapTable).getByRole('link'))
+        .toHaveAttribute('href', 'https://womaps.yaga.info/?xanadu#40,50')
     })
 
     it('should persist the map in local storage', () => {
@@ -261,6 +278,15 @@ describe('Treasures', () => {
 
       const distances = rows.slice(1).map(row => within(row).getAllByRole('cell')[3].textContent)
       expect(distances).toEqual(['28', '57', '85'])
+    })
+
+    it('should calculate distances from a claimed treasure', async () => {
+      const { mapTable } = mainElems()
+      await claimMap(within(mapTable).getAllByRole('row')[3])
+
+      const rows = within(mapTable).getAllByRole('row')
+      const distances = rows.slice(1).map(row => within(row).getAllByRole('cell')[3].textContent)
+      expect(distances).toEqual(['28', '57'])
     })
 
     describe('when position is updated', () => {

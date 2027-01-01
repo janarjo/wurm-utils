@@ -11,19 +11,11 @@ export enum Server {
   HARMONY = 'HARMONY',
 }
 
-export const MAP_HOSTS = {
-  [Server.CELEBRATION]: 'https://celebration.yaga.host',
-  [Server.DELIVERANCE]: 'https://deliverance.yaga.host',
-  [Server.EXODUS]: 'https://exodus.yaga.host',
-  [Server.INDEPENDENCE]: 'https://independence.yaga.host',
-  [Server.PRISTINE]: 'https://pristine.yaga.host',
-  [Server.RELEASE]: 'https://release.yaga.host',
-  [Server.XANADU]: 'https://xanadu.yaga.host',
-  [Server.CADENCE]: 'https://cadence.yaga.host',
-  [Server.MELODY]: 'https://melody.yaga.host',
-  [Server.HARMONY]: 'https://harmony.yaga.host',
-}
+const MAP_SITE = 'https://womaps.yaga.info'
 
+export function getMapUrl(server: Server, [x, y]: Point): string {
+  return `${MAP_SITE}/?${server.toLowerCase()}#${x},${y}`
+}
 export const MAP_DATA = {
   [Server.CELEBRATION]: {
     imageName: 'Celebration-terrain-20250226',

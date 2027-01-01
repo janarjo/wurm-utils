@@ -43,7 +43,7 @@ import {
 import { Link as ReactRouterLink } from 'react-router'
 import { useCallback, useState } from 'react'
 import { TreasureMap } from '../util/Treasures'
-import { MAP_HOSTS, Point, Server } from '../Domain'
+import { MAP_DATA, Point, Server, getMapUrl } from '../Domain'
 import { LocalStorageKey, load, remove, save } from '../Storage'
 import PointInput from './common/PointInput'
 import NumberInput from './common/NumberInput'
@@ -105,12 +105,12 @@ export default function Treasures() {
     updateMaps(newMaps, currPosition)
   }, [currPosition, maps, updateMaps])
 
-  const onDelete = useCallback((index: number | undefined) => {
+  const onDelete = useCallback((index: number | undefined, position = currPosition) => {
     if (index === undefined) return
 
     const newMaps = [...maps]
     newMaps.splice(index, 1)
-    updateMaps(newMaps, currPosition)
+    updateMaps(newMaps, position)
 
     setEditIndex(undefined)
     if (index === targetIndex) setTargetIndex(0)
@@ -164,7 +164,7 @@ export default function Treasures() {
           <FormControl isRequired>
             <FormLabel htmlFor='server'>Server</FormLabel>
             <Select id='server' value={server} onChange={updateServer}>
-              {Object.keys(MAP_HOSTS).map(server => (
+              {Object.keys(MAP_DATA).map(server => (
                 <option key={server} value={server}>
                   {server.charAt(0) + server.slice(1).toLowerCase()}
                 </option>
@@ -172,20 +172,24 @@ export default function Treasures() {
             </Select>
           </FormControl>
           <FormControl isRequired>
-            <FormLabel htmlFor='last-position-x'>Last Position (x, y)</FormLabel>
+            <FormLabel htmlFor='current-position-x'>Current Position (x, y)</FormLabel>
             <PointInput
-              id='last-position'
+              id='current-position'
               point={currPosition}
               onChange={updateCurrPosition} />
           </FormControl>
         </SimpleGrid>
         <Flex marginBottom={4} gap={2}>
-          <Button
-            colorScheme='teal'
-            onClick={onAddOpen}
-            isDisabled={!currPosition || !server}>
-          Add Map
-          </Button>
+          <Tooltip label='Enter your current position first' isDisabled={!!currPosition}>
+            <Box>
+              <Button
+                colorScheme='teal'
+                onClick={onAddOpen}
+                isDisabled={!currPosition}>
+                Add Map
+              </Button>
+            </Box>
+          </Tooltip>
           <DeleteAllButton
             onDeleteAll={deleteAll}
             count={maps.length}/>
@@ -249,7 +253,7 @@ export default function Treasures() {
                   <Td>
                     <ChakraLink
                       color='teal'
-                      href={`${MAP_HOSTS[server]}/#${position[0]},${position[1]}`}
+                      href={getMapUrl(server, position)}
                       target='_blank'>
                     ({position[0]}, {position[1]}) {grid && ` - ${grid}`}
                     </ChakraLink>
@@ -265,7 +269,7 @@ export default function Treasures() {
                       <ClaimButton
                         onFindTreasure={() => {
                           updateCurrPosition(position)
-                          onDelete(index)
+                          onDelete(index, position)
                         }}
                         onFindMap={() => {
                           setEditIndex(index)
