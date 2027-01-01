@@ -20,7 +20,7 @@ Technologies used:
 
 ## Development
 
-Requires Node.js 23+.
+Requires Node.js 26 LTS and npm 11.20+.
 
 1. Clone the repository
 2. Run `npm install`

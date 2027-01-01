@@ -1,10 +1,8 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { ChakraProvider } from '@chakra-ui/react'
-import {
-  createHashRouter,
-  RouterProvider,
-} from 'react-router-dom'
+import { createHashRouter } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
 import Root from './components/Root.tsx'
 import Highways from './components/Highways.tsx'
 import Treasures from './components/Treasures.tsx'

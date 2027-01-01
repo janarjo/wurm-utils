@@ -40,7 +40,7 @@ import {
   BreadcrumbLink,
   Radio,
 } from '@chakra-ui/react'
-import { Link as ReactRouterLink } from 'react-router-dom'
+import { Link as ReactRouterLink } from 'react-router'
 import { useCallback, useState } from 'react'
 import { TreasureMap } from '../util/Treasures'
 import { MAP_HOSTS, Point, Server } from '../Domain'

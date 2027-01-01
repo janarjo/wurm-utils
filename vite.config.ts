@@ -1,8 +1,10 @@
-import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
-// https://vitejs.dev/config/
 export default defineConfig({
   base: '/wurm-utils/',
   plugins: [react()],
+  resolve: { alias: { '@map': fileURLToPath(new URL('./src/components/map', import.meta.url)) } },
+  test: { environment: 'jsdom', globals: true, setupFiles: './vitest.setup.ts' },
 })

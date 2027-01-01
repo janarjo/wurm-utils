@@ -1,10 +1,9 @@
 import { render, screen, fireEvent } from '@testing-library/react'
-import '@testing-library/jest-dom'
 import NumberInput from '../../../components/common/NumberInput'
 
 describe('NumberInput (default)', () => {
   const setup = () => {
-    const onChange = jest.fn()
+    const onChange = vi.fn()
     const utils = render(<NumberInput onChange={onChange} />)
     const input = screen.getByRole('textbox')
     return {
@@ -47,7 +46,7 @@ describe('NumberInput (default)', () => {
 
 describe('NumberInput (allowNegative)', () => {
   const setup = () => {
-    const onChange = jest.fn()
+    const onChange = vi.fn()
     const utils = render(<NumberInput onChange={onChange} allowNegative />)
     const input = screen.getByRole('textbox')
     return {
@@ -84,7 +83,7 @@ describe('NumberInput (allowNegative)', () => {
 
 describe('NumberInput (allowDecimal)', () => {
   const setup = () => {
-    const onChange = jest.fn()
+    const onChange = vi.fn()
     const utils = render(<NumberInput onChange={onChange} allowDecimal />)
     const input = screen.getByRole('textbox')
     return {
@@ -110,7 +109,7 @@ describe('NumberInput (allowDecimal)', () => {
 
 describe('NumberInput (allowNegative, allowDecimal)', () => {
   const setup = () => {
-    const onChange = jest.fn()
+    const onChange = vi.fn()
     const utils = render(<NumberInput onChange={onChange} allowNegative allowDecimal />)
     const input = screen.getByRole('textbox')
     return {

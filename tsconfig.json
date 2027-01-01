@@ -14,6 +14,7 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "esModuleInterop": true,
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom/vitest"],
 
     /* Linting */
     "strict": true,

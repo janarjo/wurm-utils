@@ -1,13 +1,12 @@
 import { render, screen, fireEvent, within } from '@testing-library/react'
-import '@testing-library/jest-dom'
 import Treasures from '../../components/Treasures'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter } from 'react-router'
 import { Server } from '../../Domain'
 import { LocalStorageKey } from '../../Storage'
 import { TreasureMap } from '../../util/Treasures'
 
-jest.mock('@map/MapLoader', () => ({
-  getMapImage: jest.fn(() => '/mock/map/path.png')
+vi.mock('@map/MapLoader', () => ({
+  getMapImage: vi.fn(() => '/mock/map/path.png')
 }))
 
 describe('Treasures', () => {

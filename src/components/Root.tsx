@@ -1,5 +1,5 @@
 import { Box, Heading, List, ListItem } from '@chakra-ui/react'
-import { Link as ReactRouterLink } from 'react-router-dom'
+import { Link as ReactRouterLink } from 'react-router'
 import { Link as ChakraLink } from '@chakra-ui/react'
 
 export default function Root() {

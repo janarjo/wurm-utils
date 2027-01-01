@@ -16,7 +16,7 @@ import {
   BreadcrumbItem,
   BreadcrumbLink
 } from '@chakra-ui/react'
-import { Link as ReactRouterLink } from 'react-router-dom'
+import { Link as ReactRouterLink } from 'react-router'
 import { useCallback, useState } from 'react'
 import { HighwayCost, calcHighwayCost } from '../util/Highways'
 import { ItemCode, Point } from '../Domain'

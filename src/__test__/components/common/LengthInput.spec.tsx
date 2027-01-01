@@ -1,12 +1,12 @@
+import type { Mock } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import LengthInput from '../../../components/common/LengthInput'
-import '@testing-library/jest-dom'
 import { Point } from '../../../Domain'
 
 describe('LengthInput', () => {
-  let onChange: jest.Mock
+  let onChange: Mock
   beforeEach(() => {
-    onChange = jest.fn()
+    onChange = vi.fn()
     render(<LengthInput onChange={onChange} />)
   })
 
@@ -78,7 +78,7 @@ describe('LengthInput', () => {
 
 describe('LengthInput (max points)', () => {
   beforeEach(() => {
-    render(<LengthInput onChange={jest.fn()} maxPoints={2} />)
+    render(<LengthInput onChange={vi.fn()} maxPoints={2} />)
   })
 
   it('should not allow more than max points', async () => {

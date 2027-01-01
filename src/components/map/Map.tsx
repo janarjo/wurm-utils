@@ -18,7 +18,8 @@ export function Map({ position, maps, server, hoveredIndex, onHover, targetIndex
   const imagePath = getMapImage(imageName)
   const [mapWidth, mapHeight] = mapSize
   const [currentImageSrc, setCurrentImageSrc] = useState(imagePath)
-  const [isLoadingImage, setIsLoadingImage] = useState(false)
+  const [failedImageSrc, setFailedImageSrc] = useState<string>()
+  const isLoadingImage = imagePath !== currentImageSrc && imagePath !== failedImageSrc
 
   const [zoom, setZoom] = useState(1)
   const [offset, setOffset] = useState([0, 0] as [number, number])
@@ -75,35 +76,27 @@ export function Map({ position, maps, server, hoveredIndex, onHover, targetIndex
 
   // Preload the new image when the image path changes
   useEffect(() => {
-    if (imagePath === currentImageSrc && !isLoadingImage) return
+    if (imagePath === currentImageSrc) return
 
-    setIsLoadingImage(true)
-
-    const handleImageLoad = () => {
+    let isStale = false
+    const img = new Image()
+    img.onload = async () => {
+      // Decode ahead of display to avoid a flash; show the image even if decode() fails
+      await img.decode().catch(() => console.warn('Image decode() failed:', imagePath))
+      if (isStale) return
       setCurrentImageSrc(imagePath)
       setZoom(1)
       setOffset([0, 0])
-
-      // Add a small delay before fading in to ensure smooth transition
-      setTimeout(() => {
-        setIsLoadingImage(false)
-      }, 100)
     }
-
-    const img = new Image()
+    img.onerror = () => {
+      if (isStale) return
+      console.error('Failed to load image:', imagePath)
+      setFailedImageSrc(imagePath)
+    }
     img.src = imagePath
-    img.decode()
-      .then(handleImageLoad)
-      .catch(() => {
-        console.warn('Image decode() failed, falling back to onload')
-        img.onload = handleImageLoad
-        img.onerror = () => {
-          console.error('Failed to load image:', imagePath)
-          setIsLoadingImage(false)
-        }
-      })
 
-  }, [currentImageSrc, imagePath, isLoadingImage])
+    return () => { isStale = true }
+  }, [currentImageSrc, imagePath])
 
   const handleWheel = useCallback((e: WheelEvent) => {
     e.preventDefault()

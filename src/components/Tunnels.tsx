@@ -13,7 +13,7 @@ import {
   BreadcrumbItem,
   BreadcrumbLink,
 } from '@chakra-ui/react'
-import { Link as ReactRouterLink } from 'react-router-dom'
+import { Link as ReactRouterLink } from 'react-router'
 import LengthInput from './common/LengthInput'
 import { useCallback, useState } from 'react'
 import NumberInput from './common/NumberInput'

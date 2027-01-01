@@ -15,7 +15,7 @@ import {
   BreadcrumbLink,
 } from '@chakra-ui/react'
 import { useCallback, useState } from 'react'
-import { Link as ReactRouterLink } from 'react-router-dom'
+import { Link as ReactRouterLink } from 'react-router'
 import LengthInput from './common/LengthInput'
 import NumberInput from './common/NumberInput'
 import { BridgeCost, BridgeType, calcBridgeCost } from '../util/Bridges'
