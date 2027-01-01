@@ -251,12 +251,9 @@ export default function Treasures() {
                     </Radio>
                   </Td>
                   <Td>
-                    <ChakraLink
-                      color='teal'
-                      href={getMapUrl(server, position)}
-                      target='_blank'>
-                    ({position[0]}, {position[1]}) {grid && ` - ${grid}`}
-                    </ChakraLink>
+                    <PositionLink url={getMapUrl(server, position)}>
+                      ({position[0]}, {position[1]}) {grid && ` - ${grid}`}
+                    </PositionLink>
                   </Td>
                   <Td>{quality}</Td>
                   <Td>{distance?.toFixed(0) ?? '???'}</Td>
@@ -313,6 +310,11 @@ export default function Treasures() {
       </Box>
     </SimpleGrid>
   )
+}
+
+function PositionLink({ url, children }: { url?: string, children: React.ReactNode }) {
+  if (!url) return <Text>{children}</Text>
+  return <ChakraLink color='teal' href={url} target='_blank'>{children}</ChakraLink>
 }
 
 type PartialMap = Omit<TreasureMap, 'position'> & { position?: Point }

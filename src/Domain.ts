@@ -9,53 +9,95 @@ export enum Server {
   CADENCE = 'CADENCE',
   MELODY = 'MELODY',
   HARMONY = 'HARMONY',
+  CHAOS = 'CHAOS',
+  DEFIANCE = 'DEFIANCE',
+  ELEVATION = 'ELEVATION',
+  AFFLICTION = 'AFFLICTION',
+  DESERTION = 'DESERTION',
+  SERENITY = 'SERENITY',
 }
 
 const MAP_SITE = 'https://womaps.yaga.info'
 
-export function getMapUrl(server: Server, [x, y]: Point): string {
+// Servers that the map site has no page for
+const SERVERS_WITHOUT_MAP_PAGE: readonly Server[] = [
+  Server.CHAOS,
+  Server.DEFIANCE,
+  Server.ELEVATION,
+  Server.AFFLICTION,
+  Server.DESERTION,
+  Server.SERENITY,
+]
+
+export function getMapUrl(server: Server, [x, y]: Point): string | undefined {
+  if (SERVERS_WITHOUT_MAP_PAGE.includes(server)) return undefined
   return `${MAP_SITE}/?${server.toLowerCase()}#${x},${y}`
 }
+
 export const MAP_DATA = {
   [Server.CELEBRATION]: {
-    imageName: 'Celebration-terrain-20250226',
+    imageName: 'Celebration-terrain-20260224',
     mapSize: [2048, 2048],
   },
   [Server.DELIVERANCE]: {
-    imageName: 'Deliverance-terrain-20250226',
+    imageName: 'Deliverance-terrain-20260224',
     mapSize: [2048, 2048],
   },
   [Server.EXODUS]: {
-    imageName: 'Exodus-terrain-20250226',
+    imageName: 'Exodus-terrain-20260224',
     mapSize: [2048, 2048],
   },
   [Server.INDEPENDENCE]: {
-    imageName: 'Independence-terrain-20250226',
+    imageName: 'Independence-terrain-20260224',
     mapSize: [4096, 4096],
   },
   [Server.PRISTINE]: {
-    imageName: 'Pristine-terrain-20250226',
+    imageName: 'Pristine-terrain-20260224',
     mapSize: [2048, 2048],
   },
   [Server.RELEASE]: {
-    imageName: 'Release-terrain-20250226',
+    imageName: 'Release-terrain-20260224',
     mapSize: [2048, 2048],
   },
   [Server.XANADU]: {
-    imageName: 'Xanadu-terrain-20250226',
+    imageName: 'Xanadu-terrain-20260224',
     mapSize: [8192, 8192],
   },
   [Server.CADENCE]: {
-    imageName: 'Cadence-terrain-20250226',
+    imageName: 'Cadence-terrain-20260224',
     mapSize: [4096, 4096],
   },
   [Server.MELODY]: {
-    imageName: 'Melody-terrain-20250226',
+    imageName: 'Melody-terrain-20260224',
     mapSize: [2048, 2048],
   },
   [Server.HARMONY]: {
-    imageName: 'Harmony-terrain-20250226',
+    imageName: 'Harmony-terrain-20260224',
     mapSize: [4096, 4096],
+  },
+  [Server.CHAOS]: {
+    imageName: 'Chaos-terrain-20260224',
+    mapSize: [4096, 4096],
+  },
+  [Server.DEFIANCE]: {
+    imageName: 'Defiance-terrain-20260224',
+    mapSize: [4096, 4096],
+  },
+  [Server.ELEVATION]: {
+    imageName: 'Elevation-terrain-20260224',
+    mapSize: [2048, 2048],
+  },
+  [Server.AFFLICTION]: {
+    imageName: 'Affliction-terrain-20260224',
+    mapSize: [2048, 2048],
+  },
+  [Server.DESERTION]: {
+    imageName: 'Desertion-terrain-20260224',
+    mapSize: [2048, 2048],
+  },
+  [Server.SERENITY]: {
+    imageName: 'Serenity-terrain-20260224',
+    mapSize: [2048, 2048],
   },
 }
 

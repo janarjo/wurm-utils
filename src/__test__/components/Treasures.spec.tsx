@@ -128,6 +128,14 @@ describe('Treasures', () => {
         .toHaveAttribute('href', 'https://womaps.yaga.info/?xanadu#40,50')
     })
 
+    it('should not link servers that the map site does not cover', () => {
+      const { mapTable, server } = mainElems()
+      fireEvent.change(server, { target: { value: Server.CHAOS } })
+
+      expect(within(mapTable).queryByRole('link')).toBeNull()
+      expect(within(mapTable).getByText(/\(40, 50\)/)).toBeVisible()
+    })
+
     it('should persist the map in local storage', () => {
       const stored = JSON.parse(window.localStorage.getItem(LocalStorageKey.TREASURE_MAPS) || '[]')
       expect(stored).toHaveLength(1)
